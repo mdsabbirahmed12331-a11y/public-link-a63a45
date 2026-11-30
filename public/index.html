@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEDI PREP 2027</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233d;--muted:#64748b;--brand:#176b59;--line:#e4eaf2;--accent:#e9f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#123f39,#176b59 65%,#25836d);color:white;padding:25px 18px;box-shadow:0 8px 24px #123f3920}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0 0 8px;font-size:30px}.sub{opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel,.subject{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 16px #17233d07}
+.stat b{font-size:23px;display:block}.muted{color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:16px;margin:16px 0 35px}
+nav{display:grid;gap:8px;align-content:start}.navbtn,button,select,input{font:inherit}
+.navbtn{border:1px solid transparent;background:white;border-radius:11px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px #17233d08}.navbtn:hover{border-color:#b7d7ca}.navbtn.active{box-shadow:0 5px 15px #176b5920}
+.navbtn.active,button.primary{background:var(--brand);color:white;border-color:var(--brand)}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.subject{transition:.15s}.subject:hover{transform:translateY(-2px);box-shadow:0 8px 20px #176b5912}
+.subject{cursor:pointer}.subject:hover{border-color:var(--brand)}.subject strong{display:block;margin-bottom:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white}
+button{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 14px;cursor:pointer}
+.question{border-top:1px solid var(--line);padding:16px 0}.option{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}
+.option.correct{border-color:#15966f;background:#e9f8f2}.option.wrong{border-color:#d97706;background:#fff7ed}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none}.pill{display:inline-block;background:#e6f4f1;color:#07685c;border-radius:20px;padding:4px 9px;font-size:12px}.lms-hero{background:linear-gradient(120deg,#e8f3ed,#f8fbf9);border:1px solid #dcebe2;border-radius:16px;padding:18px;margin-bottom:14px}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.feature b{display:block;margin:4px 0}.timer-card{background:#f7faf8;border:1px solid #dcebe2;border-radius:14px;padding:14px;margin:12px 0}.timer-display{font-size:30px;font-weight:800;color:#176b59;font-variant-numeric:tabular-nums}.accountbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.accountbar input{padding:9px 11px;border:1px solid var(--line);border-radius:9px;max-width:210px}.test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.test-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.test-tile b{display:block;margin-bottom:5px}.test-tile .small{display:block}.status-ready{color:#0a8061;font-weight:700}.status-pending{color:#9a6700;font-weight:700}@media(max-width:700px){.test-grid{grid-template-columns:1fr}}.option:disabled{opacity:.9}.review-good{border-left:4px solid #15966f;padding-left:10px}.review-bad{border-left:4px solid #d97706;padding-left:10px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.subjects{grid-template-columns:1fr}}
+ .byline{margin-top:7px;font-size:13px;font-weight:600;letter-spacing:.3px;color:rgba(255,255,255,.88)}
+</style></head>
+<body>
+<header><div class="wrap"><h1>MEDI PREP 2027</h1><div class="sub">Smart Medical Admission Learning Platform · ২০২৬–২৭</div><div class="byline">Made by MD Sabbir Ahmed</div><p>ক্লাস, নোট, অনুশীলন, পরীক্ষা ও অগ্রগতি—সব এক জায়গায়।</p></div></header>
+<main class="wrap">
+<div class="accountbar panel"><div>👤 <b id="welcomeName">শিক্ষার্থী</b><div class="small">তোমার প্রস্তুতির ব্যক্তিগত ড্যাশবোর্ড</div></div><div><input id="studentName" maxlength="35" placeholder="তোমার নাম লিখো"><button id="saveName" class="primary">নাম সংরক্ষণ</button></div></div>
+<div class="stats">
+ <div class="stat"><b id="done">0</b><span class="muted">উত্তর দেওয়া প্রশ্ন</span></div>
+ <div class="stat"><b id="accuracy">০%</b><span class="muted">সঠিক উত্তরের হার</span></div>
+ <div class="stat"><b>১০০</b><span class="muted">পূর্ণাঙ্গ পরীক্ষার নম্বর</span></div>
+</div>
+<div class="layout">
+<nav>
+ <button class="navbtn active" data-view="home">🏠 হোম</button>
+ <button class="navbtn" data-view="bank">📚 প্রশ্নব্যাংক</button>
+ <button class="navbtn" data-view="classes">🎥 অনলাইন ক্লাস</button>
+ <button class="navbtn" data-view="notes">📄 স্টাডি নোট</button>
+ <button class="navbtn" data-view="exercise">📘 অনুশীলনী ২০ সেট</button>
+ <button class="navbtn" data-view="mock">📝 মডেল টেস্ট</button>
+ <button class="navbtn" data-view="wrong">🔁 ভুল প্রশ্ন</button>
+ <button class="navbtn" data-view="progress">📊 আমার অগ্রগতি</button>
+ <div class="panel"><b>অফিসিয়াল নম্বর বণ্টন</b><p class="small">জীববিজ্ঞান ৩০ · রসায়ন ২৫ · পদার্থবিজ্ঞান ২০ · ইংরেজি ১৫ · GK ১০</p><p class="small">ভুল উত্তরে ০.২৫ নম্বর কর্তন।</p></div>
+</nav>
+<section class="panel">
+<div id="home">
+<div class="lms-hero"><span class="pill">MEDI PREP 2027</span><h2>তোমার মেডিকেল প্রস্তুতির ড্যাশবোর্ড</h2><p class="muted">আজকের লক্ষ্য ঠিক করো, নিয়মিত অনুশীলন করো এবং নিজের অগ্রগতি দেখো।</p></div><div class="feature-grid"><div class="feature">🎥 <b>অনলাইন ক্লাস</b><span class="small">ক্লাস মডিউল যুক্ত করার জায়গা</span></div><div class="feature">📄 <b>স্টাডি নোট</b><span class="small">বিষয়ভিত্তিক নোট ও PDF</span></div><div class="feature">📝 <b>লাইভ ও প্র্যাকটিস পরীক্ষা</b><span class="small">টাইমড MCQ পরীক্ষা</span></div><div class="feature">🏆 <b>স্কোরবোর্ড</b><span class="small">নিজের ফলাফল ও অগ্রগতি</span></div></div><p class="muted">একটি বিষয় বেছে নিয়ে অনুশীলন করো। ২০টি অনুশীলনী সেট ও ২০টি মডেল টেস্ট চালু আছে। প্রতিটি সেটে বর্তমান ১০০-প্রশ্নের ব্যাংক ভিন্ন ক্রমে ব্যবহৃত হয়; ২,০০০টি আলাদা প্রশ্ন এখনো তৈরি হয়নি।</p>
+<div class="subjects" id="subjectCards"></div>
+<p class="small">এটি প্রাথমিক সংস্করণ। প্রশ্নগুলো মেডিকেল ভর্তি পরীক্ষার প্রচলিত MCQ কাঠামো অনুসরণ করে সাজানো হবে; কোনো প্রশ্নই নিশ্চিতভাবে কমন পড়বে—এমন দাবি করা হচ্ছে না। ইংরেজি অংশে পরীক্ষার বিষয়বস্তুর প্রয়োজনে ইংরেজি বাক্য ও শব্দ থাকবে।</p>
+</div>
+<div id="classes" class="hidden"><h2>🎥 অনলাইন ক্লাস</h2><p class="muted">এখানে বিষয় ও অধ্যায়ভিত্তিক ভিডিও ক্লাস যোগ করা যাবে। ভিডিও কনটেন্ট বা ক্লাস লিংক এখনো সংযুক্ত করা হয়নি।</p><div class="feature-grid"><div class="feature"><b>জীববিজ্ঞান</b><span class="small">ক্লাস তালিকা প্রস্তুত হচ্ছে</span></div><div class="feature"><b>রসায়ন</b><span class="small">ক্লাস তালিকা প্রস্তুত হচ্ছে</span></div><div class="feature"><b>পদার্থবিজ্ঞান</b><span class="small">ক্লাস তালিকা প্রস্তুত হচ্ছে</span></div><div class="feature"><b>ইংরেজি ও GK</b><span class="small">ক্লাস তালিকা প্রস্তুত হচ্ছে</span></div></div></div>
+<div id="notes" class="hidden"><h2>📄 স্টাডি নোট</h2><p class="muted">এখানে অধ্যায়ভিত্তিক নোট, PDF ও গুরুত্বপূর্ণ সূত্র সাজানো যাবে। এখনো কোনো PDF সংযুক্ত নেই।</p></div>
+<div id="progress" class="hidden"><h2>📊 আমার অগ্রগতি</h2><p class="muted">এই ব্রাউজারে সংরক্ষিত অনুশীলনের তথ্য। অনলাইন লাইভ স্কোরবোর্ড বা একাধিক শিক্ষার্থীর র‍্যাঙ্কিংয়ের জন্য সার্ভার প্রয়োজন।</p><div id="progressDetails"></div></div>
+<div id="bank" class="hidden"><h2 id="bankTitle">প্রশ্নব্যাংক</h2>
+<div class="toolbar"><input id="search" placeholder="প্রশ্ন খুঁজুন..."><select id="chapter"><option value="">সব অধ্যায়</option></select></div>
+<div id="questions"></div></div>
+<div id="exercise" class="hidden">
+<h2>অনুশীলনীভিত্তিক ২০ সেট</h2>
+<p class="muted">প্রতিটি অনুশীলনী সেটে ১০০টি MCQ থাকবে। প্রশ্নগুলো মেডিকেল ভর্তি পরীক্ষার উপযোগী মৌলিক অনুশীলন; নির্দিষ্ট বইয়ের প্রশ্ন হুবহু নকল নয়।</p>
+<p class="small">২০টি অনুশীলনী সেটেই ১০০টি করে MCQ থাকবে। এই সংস্করণে একই ১০০-প্রশ্নের মূল ব্যাংক থেকে ভিন্ন ক্রমে সেট সাজানো হয়েছে; তাই সেটভেদে প্রশ্নের ক্রম বদলাবে, কিন্তু সব প্রশ্ন এখনো স্বতন্ত্র নয়। প্রতিটি উত্তর দেওয়ার পর সঠিক উত্তর ও সংক্ষিপ্ত ব্যাখ্যা দেখা যাবে।</p>
+<div class="subjects" id="exerciseSets"></div>
+<div id="exerciseSetInfo" class="small" aria-live="polite">সেট ১ বেছে নিয়ে অনুশীলন শুরু করো।</div>
+<div id="exercisePractice"></div>
+</div>
+<div id="mock" class="hidden"><h2>📝 মডেল টেস্ট</h2><p class="muted">লক্ষ্য: ২০টি পূর্ণাঙ্গ পরীক্ষা × ১০০ প্রশ্ন। ২০টি সেটই খোলা যাবে। প্রতিটি সেটে ১০০টি MCQ থাকবে; এই সংস্করণে একই মূল প্রশ্নব্যাংককে ভিন্ন ক্রমে সাজানো হয়েছে, তাই সব সেটের প্রশ্ন এখনো স্বতন্ত্র নয়।</p><p class="small">নোট: প্রতিটি সেটে ১০০টি প্রশ্ন আছে। এই সংস্করণে মূল ১০০-প্রশ্নের ব্যাংক থেকে ভিন্ন ক্রমে সাজানো; সব সেটে আলাদা ২,০০০টি প্রশ্ন এখনো যোগ করা হয়নি।</p><h3>২০টি মডেল টেস্টের তালিকা</h3><div class="test-grid" id="testCatalogue"></div><div class="timer-card"><div class="small">প্রতি পরীক্ষার নির্ধারিত সময়</div><div class="timer-display" id="mockTimer">৫০:০০</div><div class="small" id="timerNote">পরীক্ষা শুরু করলে ৫০ মিনিটের কাউন্টডাউন শুরু হবে।</div></div><button class="primary" id="startMock">নির্বাচিত মডেল টেস্ট শুরু</button><div id="mockArea"></div></div>
+<div id="wrong" class="hidden"><h2>ভুল হওয়া প্রশ্ন</h2><div id="wrongArea"></div></div>
+</section></div>
+<p class="small">নোট: প্রশ্নব্যাংকে এখন ১০০টি মৌলিক MCQ রয়েছে; পূর্ণ প্রশ্নব্যাংক এখনো সম্পূর্ণ নয়; পরীক্ষার আগে সর্বশেষ DGME বিজ্ঞপ্তির সঙ্গে নম্বর বণ্টন ও নিয়ম মিলিয়ে নেবে। তথ্যসূত্র: DGME-এর ২০২৬–২৭ ভর্তি বিজ্ঞপ্তি। <a href="https://dgme.teletalk.com.bd/mbbs/main.php" target="_blank" rel="noopener">অফিসিয়াল ভর্তি পোর্টাল</a></p>
+</main>
+<script>
+const subjects=[
+{name:"জীববিজ্ঞান",mark:30,icon:"🧬"},{name:"রসায়ন",mark:25,icon:"⚗️"},{name:"পদার্থবিজ্ঞান",mark:20,icon:"⚛️"},{name:"ইংরেজি",mark:15,icon:"📖"},{name:"সাধারণ জ্ঞান ও অন্যান্য",mark:10,icon:"🌍"}
+];
+const qs=[
+{ s:"জীববিজ্ঞান",c:"কোষ",q:"কোষের শক্তিঘর বলা হয় কোন অঙ্গাণুকে?",o:["রাইবোজোম","মাইটোকন্ড্রিয়া","লাইসোজোম","গলজি বডি"],a:1,e:"মাইটোকন্ড্রিয়ায় কোষীয় শ্বসনের মাধ্যমে ATP উৎপন্ন হয়।"},
+{ s:"জীববিজ্ঞান",c:"কোষ",q:"প্রোটিন সংশ্লেষণের প্রধান স্থান কোনটি?",o:["রাইবোজোম","লাইসোজোম","সেন্ট্রিওল","ভ্যাকুওল"],a:0,e:"রাইবোজোমে mRNA-এর নির্দেশ অনুযায়ী প্রোটিন তৈরি হয়।"},
+{ s:"জীববিজ্ঞান",c:"জিনতত্ত্ব",q:"DNA-এর পূর্ণরূপ কী?",o:["Deoxyribonucleic Acid","Ribonucleic Acid","Deoxyribose Nitrogen Acid","Double Nitric Acid"],a:0,e:"DNA-এর পূর্ণরূপ Deoxyribonucleic Acid।"},
+{ s:"রসায়ন",c:"পরমাণুর গঠন",q:"একটি পরমাণুর পারমাণবিক সংখ্যা কী নির্দেশ করে?",o:["নিউট্রন সংখ্যা","প্রোটন সংখ্যা","প্রোটন ও নিউট্রনের যোগফল","ইলেকট্রন ও নিউট্রনের যোগফল"],a:1,e:"পারমাণবিক সংখ্যা হলো নিউক্লিয়াসে প্রোটনের সংখ্যা।"},
+{ s:"রসায়ন",c:"রাসায়নিক বন্ধন",q:"NaCl-এ কোন ধরনের বন্ধন বিদ্যমান?",o:["সমযোজী","ধাতব","আয়নিক","হাইড্রোজেন"],a:2,e:"Na থেকে Cl-এ ইলেকট্রন স্থানান্তরের ফলে আয়নিক বন্ধন গঠিত হয়।"},
+{ s:"রসায়ন",c:"অম্ল-ক্ষার",q:"২৫°C তাপমাত্রায় নিরপেক্ষ দ্রবণের pH কত?",o:["০","৫","৭","১৪"],a:2,e:"২৫°C-এ নিরপেক্ষ দ্রবণের pH ৭।"},
+{ s:"পদার্থবিজ্ঞান",c:"একক ও মাত্রা",q:"বলের SI একক কোনটি?",o:["জুল","নিউটন","ওয়াট","প্যাসকেল"],a:1,e:"বলের SI একক নিউটন (N)।"},
+{ s:"পদার্থবিজ্ঞান",c:"গতি",q:"বেগের মাত্রা কোনটি?",o:["LT⁻¹","LT⁻²","MLT⁻¹","ML²T⁻²"],a:0,e:"বেগ = সরণ/সময়; তাই মাত্রা LT⁻¹।"},
+{ s:"পদার্থবিজ্ঞান",c:"তড়িৎ",q:"বৈদ্যুতিক প্রবাহের SI একক কী?",o:["ভোল্ট","ওহম","অ্যাম্পিয়ার","কুলম্ব"],a:2,e:"বৈদ্যুতিক প্রবাহের SI একক অ্যাম্পিয়ার।"},
+{ s:"ইংরেজি",c:"Grammar",q:"সঠিক ইংরেজি বাক্যটি নির্বাচন করো।",o:["He go to school.","He goes to school.","He going to school.","He gone to school."],a:1,e:"তৃতীয় পুরুষ একবচন subject-এর present simple tense-এ verb-এর সঙ্গে s/es যুক্ত হয়।"},
+{ s:"ইংরেজি",c:"Vocabulary",q:"'Rapid' শব্দের সমার্থক শব্দ কোনটি?",o:["Slow","Quick","Weak","Late"],a:1,e:"Rapid-এর synonym হলো Quick বা Fast।"},
+{ s:"ইংরেজি",c:"Preposition",q:"শূন্যস্থানে সঠিক preposition বসাও: She is good ___ mathematics.",o:["in","at","on","for"],a:1,e:"সাধারণত good at ব্যবহৃত হয়।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"বাংলাদেশ",q:"বাংলাদেশের স্বাধীনতা দিবস কবে?",o:["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","৭ মার্চ"],a:1,e:"বাংলাদেশের স্বাধীনতা দিবস ২৬ মার্চ।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"মুক্তিযুদ্ধ",q:"বাংলাদেশের বিজয় দিবস কবে?",o:["২৬ মার্চ","১৪ ডিসেম্বর","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি"],a:2,e:"১৬ ডিসেম্বর ১৯৭১ সালে বিজয় অর্জিত হয়।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"মানবিক গুণাবলি",q:"রোগীর ব্যক্তিগত তথ্যের ক্ষেত্রে একজন স্বাস্থ্যকর্মীর কী করা উচিত?",o:["সবার সঙ্গে শেয়ার করা","গোপনীয়তা রক্ষা করা","সামাজিক মাধ্যমে প্রকাশ করা","অনুমতি ছাড়া প্রচার করা"],a:1,e:"রোগীর গোপনীয়তা ও মর্যাদা রক্ষা চিকিৎসাসেবার গুরুত্বপূর্ণ নৈতিক দায়িত্ব।"},
+
+{ s:"জীববিজ্ঞান",c:"কোষ বিভাজন",q:"মাইটোসিসে ক্রোমোজোম বিষুবীয় অঞ্চলে সাজে কোন ধাপে?",o:["প্রোফেজ","মেটাফেজ","অ্যানাফেজ","টেলোফেজ"],a:1,e:"মেটাফেজে ক্রোমোজোমগুলো কোষের বিষুবীয় অঞ্চলে সারিবদ্ধ হয়।"},
+{ s:"জীববিজ্ঞান",c:"উদ্ভিদ শারীরতত্ত্ব",q:"সালোকসংশ্লেষণের আলোক বিক্রিয়া কোথায় ঘটে?",o:["স্ট্রোমায়","থাইলাকয়েড ঝিল্লিতে","সাইটোপ্লাজমে","নিউক্লিয়াসে"],a:1,e:"ক্লোরোপ্লাস্টের থাইলাকয়েড ঝিল্লিতে আলোক বিক্রিয়া সংঘটিত হয়।"},
+{ s:"জীববিজ্ঞান",c:"মানব শারীরতত্ত্ব",q:"মানবদেহে রক্তের তরল অংশকে কী বলে?",o:["প্লাজমা","প্লেটলেট","লসিকা","হিমোগ্লোবিন"],a:0,e:"রক্তের কোষীয় উপাদান বাদে তরল অংশ হলো প্লাজমা।"},
+{ s:"জীববিজ্ঞান",c:"জিনতত্ত্ব",q:"মানুষের দেহকোষে ক্রোমোজোমের সংখ্যা কত?",o:["২৩","৪৪","৪৬","৪৮"],a:2,e:"মানুষের দেহকোষে ২৩ জোড়া, অর্থাৎ ৪৬টি ক্রোমোজোম থাকে।"},
+{ s:"জীববিজ্ঞান",c:"অণুজীব",q:"ব্যাকটেরিয়ার কোষে সাধারণত কোনটি থাকে না?",o:["রাইবোজোম","কোষঝিল্লি","সুসংগঠিত নিউক্লিয়াস","সাইটোপ্লাজম"],a:2,e:"ব্যাকটেরিয়া প্রোক্যারিওট; এদের ঝিল্লিবেষ্টিত সুসংগঠিত নিউক্লিয়াস নেই।"},
+{ s:"রসায়ন",c:"মৌলের পর্যায়বৃত্ত ধর্ম",q:"একই পর্যায়ে বাম থেকে ডানে গেলে সাধারণত পারমাণবিক ব্যাসার্ধ কীভাবে পরিবর্তিত হয়?",o:["বাড়ে","কমে","অপরিবর্তিত থাকে","প্রথমে কমে পরে বাড়ে"],a:1,e:"কার্যকর নিউক্লীয় আধান বৃদ্ধির কারণে একই পর্যায়ে সাধারণত পারমাণবিক ব্যাসার্ধ কমে।"},
+{ s:"রসায়ন",c:"রাসায়নিক সাম্যাবস্থা",q:"অনুঘটক সাম্যাবস্থায় কী প্রভাব ফেলে?",o:["সাম্য ধ্রুবক বাড়ায়","সাম্য ধ্রুবক কমায়","সাম্য দ্রুত প্রতিষ্ঠা করে","সাম্যের অবস্থান বদলায়"],a:2,e:"অনুঘটক সম্মুখ ও পশ্চাৎ উভয় বিক্রিয়ার গতি বাড়িয়ে দ্রুত সাম্য প্রতিষ্ঠা করে; K বদলায় না।"},
+{ s:"রসায়ন",c:"জৈব রসায়ন",q:"ইথিনে কার্বন-কার্বন বন্ধনের প্রকৃতি কী?",o:["একক বন্ধন","দ্বিবন্ধন","ত্রিবন্ধন","আয়নিক বন্ধন"],a:1,e:"ইথিনে দুটি কার্বন পরমাণুর মধ্যে একটি σ ও একটি π বন্ধন থাকে।"},
+{ s:"রসায়ন",c:"দ্রবণ",q:"মোলারিটির একক কোনটি?",o:["mol kg⁻¹","mol L⁻¹","g L⁻¹","kg mol⁻¹"],a:1,e:"মোলারিটি হলো প্রতি লিটার দ্রবণে দ্রবের মোল সংখ্যা; একক mol L⁻¹।"},
+{ s:"রসায়ন",c:"তড়িৎ রসায়ন",q:"জারণে কী ঘটে?",o:["ইলেকট্রন গ্রহণ","ইলেকট্রন বর্জন","প্রোটন গ্রহণই কেবল","নিউট্রন বর্জন"],a:1,e:"জারণ হলো ইলেকট্রন বর্জন; বিজারণ হলো ইলেকট্রন গ্রহণ।"},
+{ s:"পদার্থবিজ্ঞান",c:"নিউটনীয় বলবিদ্যা",q:"নিউটনের দ্বিতীয় সূত্রের গাণিতিক রূপ কোনটি?",o:["F = mv","F = ma","F = m/a","F = a/m"],a:1,e:"নিট বল ভর ও ত্বরণের গুণফলের সমান: F = ma।"},
+{ s:"পদার্থবিজ্ঞান",c:"কাজ ও শক্তি",q:"কাজের SI একক কী?",o:["নিউটন","ওয়াট","জুল","পাস্কাল"],a:2,e:"কাজ ও শক্তির SI একক জুল (J)।"},
+{ s:"পদার্থবিজ্ঞান",c:"তরঙ্গ",q:"শূন্যস্থানে তড়িৎচুম্বকীয় তরঙ্গের বেগ প্রায় কত?",o:["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","340 m/s"],a:1,e:"শূন্যস্থানে তড়িৎচুম্বকীয় তরঙ্গের বেগ প্রায় 3×10⁸ m/s।"},
+{ s:"পদার্থবিজ্ঞান",c:"তাপগতিবিদ্যা",q:"আদর্শ গ্যাসের সমতাপীয় প্রক্রিয়ায় কোন রাশি ধ্রুব থাকে?",o:["চাপ","আয়তন","তাপমাত্রা","অভ্যন্তরীণ শক্তি সবসময় শূন্য"],a:2,e:"সমতাপীয় প্রক্রিয়ায় তাপমাত্রা ধ্রুব থাকে।"},
+{ s:"পদার্থবিজ্ঞান",c:"আলোকবিজ্ঞান",q:"শূন্যস্থানে আলোর বেগের মান কোনটি?",o:["3×10⁸ m/s","3×10⁶ m/s","1.5×10⁸ m/s","340 m/s"],a:0,e:"শূন্যস্থানে আলোর বেগ প্রায় 3×10⁸ m/s।"},
+{ s:"ইংরেজি",c:"Grammar",q:"Choose the correct passive form: 'They built the bridge.'",o:["The bridge is built by them.","The bridge was built by them.","The bridge has built by them.","The bridge had been build by them."],a:1,e:"Past simple active voice-এর passive: was/were + past participle।"},
+{ s:"ইংরেজি",c:"Vocabulary",q:"Choose the antonym of 'Ancient'.",o:["Old","Antique","Modern","Historic"],a:2,e:"Ancient-এর বিপরীতার্থক শব্দ Modern।"},
+{ s:"ইংরেজি",c:"Grammar",q:"Fill in the blank: Neither of the boys ___ present.",o:["are","were","is","have"],a:2,e:"Neither একবচন হিসেবে ব্যবহৃত হয়; তাই is হবে।"},
+{ s:"ইংরেজি",c:"Article",q:"Choose the correct article: He is ___ honest man.",o:["a","an","the","no article"],a:1,e:"Honest শব্দের h উচ্চারিত হয় না; vowel sound দিয়ে শুরু, তাই an।"},
+{ s:"ইংরেজি",c:"Preposition",q:"She has been waiting ___ two hours.",o:["since","for","from","by"],a:1,e:"সময়সীমা বোঝাতে for এবং নির্দিষ্ট সূচনাকাল বোঝাতে since ব্যবহৃত হয়।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"বাংলাদেশ",q:"বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি কে?",o:["এফ আর খান","লুই আই কান","মাজহারুল ইসলাম","পল রুডলফ"],a:1,e:"জাতীয় সংসদ ভবনের নকশা করেন স্থপতি লুই আই কান।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"বাংলাদেশ",q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",o:["২৬ মার্চ ১৯৭১","১৬ ডিসেম্বর ১৯৭১","৪ নভেম্বর ১৯৭২","১৬ ডিসেম্বর ১৯৭২"],a:3,e:"বাংলাদেশের সংবিধান ১৬ ডিসেম্বর ১৯৭২ থেকে কার্যকর হয়।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"আন্তর্জাতিক",q:"জাতিসংঘ প্রতিষ্ঠিত হয় কোন সালে?",o:["১৯১৯","১৯৪৫","১৯৪৮","১৯৫২"],a:1,e:"জাতিসংঘ ২৪ অক্টোবর ১৯৪৫ সালে প্রতিষ্ঠিত হয়।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"স্বাস্থ্য ও নৈতিকতা",q:"স্বাস্থ্যসেবায় informed consent বলতে কী বোঝায়?",o:["রোগীর অজান্তে চিকিৎসা","তথ্য বুঝে রোগীর স্বেচ্ছাসম্মতি","শুধু পরিবারের অনুমতি","চিকিৎসকের একক সিদ্ধান্ত"],a:1,e:"চিকিৎসার প্রয়োজনীয় তথ্য বুঝে রোগীর স্বেচ্ছায় সম্মতি দেওয়াই informed consent।"},
+{ s:"সাধারণ জ্ঞান ও অন্যান্য",c:"আন্তর্জাতিক",q:"বিশ্ব স্বাস্থ্য সংস্থার (WHO) সদর দপ্তর কোথায়?",o:["নিউইয়র্ক","প্যারিস","জেনেভা","রোম"],a:2,e:"বিশ্ব স্বাস্থ্য সংস্থার সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।"}
+
+];
+const extraMockQuestions = [{"s":"জীববিজ্ঞান","c":"কোষ","q":"উদ্ভিদকোষের কোষপ্রাচীরের প্রধান উপাদান কোনটি?","o":["কাইটিন","সেলুলোজ","গ্লাইকোজেন","পেপটিডোগ্লাইকান"],"a":1,"e":"উদ্ভিদকোষের কোষপ্রাচীর প্রধানত সেলুলোজ দিয়ে গঠিত।"},{"s":"জীববিজ্ঞান","c":"কোষ","q":"লাইসোজোমে প্রধানত কোন ধরনের এনজাইম থাকে?","o":["হাইড্রোলাইটিক","অক্সিডেটিভ","ডিএনএ পলিমারেজ","লাইগেজ"],"a":0,"e":"লাইসোজোমে বিভিন্ন হাইড্রোলাইটিক এনজাইম থাকে।"},{"s":"জীববিজ্ঞান","c":"কোষ বিভাজন","q":"মিয়োসিসে একটি ডিপ্লয়েড মাতৃকোষ থেকে সাধারণত কয়টি হ্যাপ্লয়েড কোষ তৈরি হয়?","o":["২","৩","৪","৮"],"a":2,"e":"মিয়োসিসের শেষে সাধারণত চারটি হ্যাপ্লয়েড কোষ তৈরি হয়।"},{"s":"জীববিজ্ঞান","c":"জিনতত্ত্ব","q":"DNA-তে অ্যাডেনিন কোন ক্ষারের সঙ্গে জোড়া বাঁধে?","o":["গুয়ানিন","সাইটোসিন","থাইমিন","ইউরাসিল"],"a":2,"e":"DNA-তে A–T এবং G–C পরিপূরক ক্ষারজোড় গঠন করে।"},{"s":"জীববিজ্ঞান","c":"জিনতত্ত্ব","q":"RNA-তে থাইমিনের পরিবর্তে কোন ক্ষার থাকে?","o":["ইউরাসিল","অ্যাডেনিন","গুয়ানিন","সাইটোসিন"],"a":0,"e":"RNA-তে থাইমিনের স্থলে ইউরাসিল থাকে।"},{"s":"জীববিজ্ঞান","c":"উদ্ভিদ শারীরতত্ত্ব","q":"উদ্ভিদে পানি ও খনিজ লবণ পরিবহন করে কোন টিস্যু?","o":["ফ্লোয়েম","জাইলেম","ক্যাম্বিয়াম","এপিডার্মিস"],"a":1,"e":"জাইলেম মূল থেকে পানি ও খনিজ লবণ পরিবহন করে।"},{"s":"জীববিজ্ঞান","c":"উদ্ভিদ শারীরতত্ত্ব","q":"উদ্ভিদের বাষ্পমোচনের প্রধান পথ কোনটি?","o":["মূলরোম","লেন্টিসেল","পত্ররন্ধ্র","কাণ্ডের কিউটিকল"],"a":2,"e":"অধিকাংশ বাষ্পমোচন পত্ররন্ধ্রের মাধ্যমে ঘটে।"},{"s":"জীববিজ্ঞান","c":"উদ্ভিদ শারীরতত্ত্ব","q":"C4 উদ্ভিদের প্রথম স্থায়ী উৎপাদ সাধারণত কী?","o":["৩-PGA","OAA","RuBP","গ্লুকোজ"],"a":1,"e":"C4 পথে প্রথম স্থায়ী চার-কার্বন যৌগ অক্সালোঅ্যাসিটিক অ্যাসিড।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"মানবদেহে ইউরিয়া প্রধানত কোথায় তৈরি হয়?","o":["বৃক্ক","যকৃৎ","অগ্ন্যাশয়","প্লীহা"],"a":1,"e":"যকৃতে অ্যামোনিয়া থেকে ইউরিয়া তৈরি হয়।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"হৃদপিণ্ডের প্রাকৃতিক পেসমেকার কোনটি?","o":["AV নোড","SA নোড","হিসের বান্ডল","পুরকিঞ্জি তন্তু"],"a":1,"e":"SA নোড হৃদস্পন্দনের স্বাভাবিক ছন্দ শুরু করে।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"ইনসুলিন কোন অঙ্গের বিটা কোষ থেকে নিঃসৃত হয়?","o":["যকৃৎ","থাইমাস","অগ্ন্যাশয়","অধিবৃক্ক"],"a":2,"e":"অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ ইনসুলিন নিঃসরণ করে।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"রক্ত জমাট বাঁধায় কোন ভিটামিন গুরুত্বপূর্ণ?","o":["A","C","D","K"],"a":3,"e":"ভিটামিন K রক্ত জমাট বাঁধার কয়েকটি উপাদান তৈরিতে প্রয়োজন।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"মানবদেহে গ্যাসীয় বিনিময় প্রধানত কোথায় ঘটে?","o":["ব্রঙ্কাস","অ্যালভিওলাস","ট্রাকিয়া","লারিংস"],"a":1,"e":"ফুসফুসের অ্যালভিওলাইয়ে অক্সিজেন ও কার্বন ডাই-অক্সাইডের বিনিময় হয়।"},{"s":"জীববিজ্ঞান","c":"রক্ত","q":"লোহিত রক্তকণিকার প্রধান রঞ্জক পদার্থ কোনটি?","o":["মায়োগ্লোবিন","হিমোগ্লোবিন","ক্লোরোফিল","কেরাটিন"],"a":1,"e":"হিমোগ্লোবিন অক্সিজেন পরিবহনে সাহায্য করে।"},{"s":"জীববিজ্ঞান","c":"অণুজীব","q":"ভাইরাসের বংশবৃদ্ধি কোথায় সম্ভব?","o":["নির্জীব মাধ্যমে","জীবন্ত পোষক কোষে","বিশুদ্ধ পানিতে","মাটিতে স্বাধীনভাবে"],"a":1,"e":"ভাইরাস বাধ্যতামূলক অন্তঃকোষীয় পরজীবী।"},{"s":"জীববিজ্ঞান","c":"জীবের শ্রেণিবিন্যাস","q":"দ্বিপদ নামকরণ পদ্ধতির প্রবর্তক কে?","o":["ডারউইন","লিনিয়াস","মেন্ডেল","হুইটেকার"],"a":1,"e":"ক্যারোলাস লিনিয়াস দ্বিপদ নামকরণ পদ্ধতি প্রবর্তন করেন।"},{"s":"জীববিজ্ঞান","c":"জীবের শ্রেণিবিন্যাস","q":"ছত্রাকের কোষপ্রাচীরের প্রধান উপাদান কী?","o":["সেলুলোজ","কাইটিন","লিগনিন","পেকটিন"],"a":1,"e":"ছত্রাকের কোষপ্রাচীর প্রধানত কাইটিন দিয়ে গঠিত।"},{"s":"জীববিজ্ঞান","c":"বিবর্তন","q":"প্রাকৃতিক নির্বাচন তত্ত্বের সঙ্গে কার নাম যুক্ত?","o":["ল্যামার্ক","ডারউইন","মর্গান","পাস্তুর"],"a":1,"e":"চার্লস ডারউইন প্রাকৃতিক নির্বাচনের মাধ্যমে বিবর্তনের ব্যাখ্যা দেন।"},{"s":"জীববিজ্ঞান","c":"প্রজনন","q":"মানবদেহে নিষেক সাধারণত কোথায় ঘটে?","o":["জরায়ু","ডিম্বাশয়","ডিম্বনালির অ্যাম্পুলা","যোনি"],"a":2,"e":"মানুষের ক্ষেত্রে নিষেক সাধারণত ডিম্বনালির অ্যাম্পুলা অঞ্চলে ঘটে।"},{"s":"জীববিজ্ঞান","c":"জীবপ্রযুক্তি","q":"PCR পদ্ধতিতে DNA-এর পরিমাণ বাড়াতে কোন এনজাইম ব্যবহৃত হয়?","o":["DNA ligase","Taq polymerase","RNA polymerase","Pepsin"],"a":1,"e":"তাপসহনশীল Taq DNA polymerase PCR-এ DNA সম্প্রসারণ করে।"},{"s":"জীববিজ্ঞান","c":"পরিবেশ","q":"খাদ্যশৃঙ্খলের প্রথম ট্রফিক স্তরে থাকে কারা?","o":["খাদক","বিয়োজক","উৎপাদক","পরজীবী"],"a":2,"e":"সবুজ উদ্ভিদসহ উৎপাদকরা প্রথম ট্রফিক স্তর গঠন করে।"},{"s":"জীববিজ্ঞান","c":"মানব শারীরতত্ত্ব","q":"স্নায়ুতন্ত্রের গাঠনিক ও কার্যকরী একক কী?","o":["নেফ্রন","নিউরন","অ্যালভিওলাস","সারকোমিয়ার"],"a":1,"e":"নিউরন স্নায়ুতন্ত্রের গাঠনিক ও কার্যকরী একক।"},{"s":"রসায়ন","c":"পরমাণুর গঠন","q":"একটি p-অরবিটালে সর্বোচ্চ কয়টি ইলেকট্রন থাকতে পারে?","o":["১","২","৬","১০"],"a":1,"e":"একটি অরবিটালে বিপরীত স্পিনের সর্বোচ্চ দুই ইলেকট্রন থাকে।"},{"s":"রসায়ন","c":"পরমাণুর গঠন","q":"3p উপস্তরে কয়টি অরবিটাল থাকে?","o":["১","২","৩","৫"],"a":2,"e":"p উপস্তরে তিনটি অরবিটাল থাকে।"},{"s":"রসায়ন","c":"পর্যায়বৃত্ত ধর্ম","q":"একই গ্রুপে উপর থেকে নিচে গেলে সাধারণত পরমাণুর আকার কী হয়?","o":["কমে","বাড়ে","অপরিবর্তিত","শূন্য হয়"],"a":1,"e":"নতুন শক্তিস্তর যুক্ত হওয়ায় পরমাণুর ব্যাসার্ধ সাধারণত বাড়ে।"},{"s":"রসায়ন","c":"রাসায়নিক বন্ধন","q":"NH3 অণুর আকৃতি কী?","o":["সরলরৈখিক","ত্রিকোণীয় সমতল","ত্রিকোণীয় পিরামিড","চতুস্তলকীয়"],"a":2,"e":"NH3-এ একজোড়া নিঃসঙ্গ ইলেকট্রন থাকায় আকৃতি ত্রিকোণীয় পিরামিড।"},{"s":"রসায়ন","c":"রাসায়নিক বন্ধন","q":"নিচের কোনটি হাইড্রোজেন বন্ধন গঠন করতে পারে?","o":["CH4","H2O","CO2","CCl4"],"a":1,"e":"পানিতে O–H বন্ধন ও অক্সিজেনের নিঃসঙ্গ জোড়ার কারণে হাইড্রোজেন বন্ধন হয়।"},{"s":"রসায়ন","c":"অম্ল-ক্ষার","q":"Arrhenius সংজ্ঞা অনুযায়ী ক্ষার পানিতে কোন আয়ন উৎপন্ন করে?","o":["H+","OH−","Cl−","Na+"],"a":1,"e":"Arrhenius ক্ষার জলীয় দ্রবণে OH− আয়নের ঘনত্ব বাড়ায়।"},{"s":"রসায়ন","c":"অম্ল-ক্ষার","q":"pH ৩ বিশিষ্ট দ্রবণ pH ৫ দ্রবণের তুলনায় কত গুণ বেশি অম্লীয়?","o":["২","১০","১০০","১০০০"],"a":2,"e":"pH দুই একক কম হলে H+ ঘনত্ব ১০² বা ১০০ গুণ বেশি।"},{"s":"রসায়ন","c":"রাসায়নিক সাম্যাবস্থা","q":"উষ্মাক্ষেপী সাম্য বিক্রিয়ায় তাপমাত্রা বাড়ালে সাম্য কোন দিকে সরে?","o":["উৎপাদের দিকে","বিক্রিয়কের দিকে","কোনো পরিবর্তন হয় না","প্রথমে ডানে পরে বামে"],"a":1,"e":"তাপমাত্রা বাড়ালে উষ্মা শোষণকারী বিপরীত দিক অনুকূল হয়।"},{"s":"রসায়ন","c":"জারণ-বিজারণ","q":"বিজারক পদার্থ নিজে কী হয়?","o":["জারিত হয়","বিজারিত হয়","অপরিবর্তিত থাকে","অনুঘটক হয়"],"a":0,"e":"বিজারক অন্য পদার্থকে বিজারিত করে এবং নিজে জারিত হয়।"},{"s":"রসায়ন","c":"দ্রবণ","q":"তাপমাত্রা অপরিবর্তিত রেখে দ্রবণের আয়তন দ্বিগুণ করলে মোলারিটি কী হবে?","o":["দ্বিগুণ","অর্ধেক","অপরিবর্তিত","চারগুণ"],"a":1,"e":"দ্রব পদার্থের মোল অপরিবর্তিত থাকলে আয়তন দ্বিগুণে মোলারিটি অর্ধেক হয়।"},{"s":"রসায়ন","c":"তড়িৎ রসায়ন","q":"ক্যাথোডে কোন প্রক্রিয়া ঘটে?","o":["জারণ","বিজারণ","দহন","বাষ্পীভবন"],"a":1,"e":"ক্যাথোডে ইলেকট্রন গ্রহণের মাধ্যমে বিজারণ ঘটে।"},{"s":"রসায়ন","c":"জৈব রসায়ন","q":"অ্যালকেনের সাধারণ সংকেত কোনটি?","o":["CnH2n","CnH2n+2","CnH2n−2","CnHn"],"a":1,"e":"খোলা শৃঙ্খলের সম্পৃক্ত অ্যালকেনের সাধারণ সংকেত CnH2n+2।"},{"s":"রসায়ন","c":"জৈব রসায়ন","q":"ইথানলের কার্যকরী মূলক কোনটি?","o":["–CHO","–COOH","–OH","–O–"],"a":2,"e":"ইথানলে হাইড্রক্সিল (–OH) কার্যকরী মূলক থাকে।"},{"s":"রসায়ন","c":"জৈব রসায়ন","q":"বেনজিনে কয়টি π ইলেকট্রন থাকে?","o":["২","৪","৬","৮"],"a":2,"e":"বেনজিনের সংযুগী বলয়ে মোট ছয়টি π ইলেকট্রন থাকে।"},{"s":"রসায়ন","c":"রাসায়নিক গণনা","q":"১ মোল পদার্থে কণার সংখ্যা প্রায় কত?","o":["6.022×10²³","3.0×10⁸","9.8","1.6×10−19"],"a":0,"e":"অ্যাভোগাড্রো ধ্রুবক 6.022×10²³ mol−1।"},{"s":"রসায়ন","c":"গ্যাস","q":"আদর্শ গ্যাস সমীকরণ কোনটি?","o":["PV=nRT","P=nVRT","V=PnRT","PT=nRV"],"a":0,"e":"আদর্শ গ্যাসের সমীকরণ PV=nRT।"},{"s":"রসায়ন","c":"পরিবেশ রসায়ন","q":"অম্লবৃষ্টির জন্য প্রধানত দায়ী কোন গ্যাসদ্বয়?","o":["O2 ও N2","SO2 ও NOx","H2 ও He","CH4 ও Ar"],"a":1,"e":"SO2 ও নাইট্রোজেন অক্সাইড বায়ুমণ্ডলে অম্ল তৈরি করে অম্লবৃষ্টির কারণ হয়।"},{"s":"পদার্থবিজ্ঞান","c":"গতি","q":"ত্বরণ ধ্রুব হলে বেগ-সময় লেখচিত্রের ঢাল কী নির্দেশ করে?","o":["সরণ","ত্বরণ","বল","ভরবেগ"],"a":1,"e":"বেগ-সময় গ্রাফের ঢাল ত্বরণ নির্দেশ করে।"},{"s":"পদার্থবিজ্ঞান","c":"নিউটনীয় বলবিদ্যা","q":"ভরবেগের SI একক কোনটি?","o":["kg m s−1","kg m s−2","N m","J s"],"a":0,"e":"ভরবেগ = ভর × বেগ; একক kg m s−1।"},{"s":"পদার্থবিজ্ঞান","c":"কাজ ও শক্তি","q":"গতিশক্তির সূত্র কোনটি?","o":["mv","mv²","½mv²","mgh"],"a":2,"e":"বস্তুর গতিশক্তি K=½mv²।"},{"s":"পদার্থবিজ্ঞান","c":"মহাকর্ষ","q":"পৃথিবীর পৃষ্ঠে g-এর আনুমানিক মান কত?","o":["1.6 m s−2","9.8 m s−2","3.0×10⁸ m s−1","6.67×10−11"],"a":1,"e":"পৃথিবীপৃষ্ঠে অভিকর্ষজ ত্বরণ প্রায় 9.8 m s−2।"},{"s":"পদার্থবিজ্ঞান","c":"সরল ছন্দিত গতি","q":"সরল ছন্দিত গতিতে ত্বরণ কোনটির সমানুপাতিক?","o":["সরণের","বেগের","ভরের","সময়ের বর্গের"],"a":0,"e":"SHM-এ ত্বরণ সরণের সমানুপাতিক এবং বিপরীতমুখী।"},{"s":"পদার্থবিজ্ঞান","c":"তরঙ্গ","q":"শব্দ তরঙ্গ বায়ুতে কী ধরনের তরঙ্গ?","o":["অনুপ্রস্থ","অনুদৈর্ঘ্য","তড়িৎচুম্বকীয়","স্থির"],"a":1,"e":"বায়ুতে শব্দ চাপ-ঘনত্বের পরিবর্তনসহ অনুদৈর্ঘ্য তরঙ্গ হিসেবে চলে।"},{"s":"পদার্থবিজ্ঞান","c":"তাপগতিবিদ্যা","q":"রুদ্ধতাপীয় প্রক্রিয়ায় কোনটি শূন্য?","o":["কাজ","তাপের আদান-প্রদান","চাপ","আয়তন"],"a":1,"e":"রুদ্ধতাপীয় প্রক্রিয়ায় পরিবেশের সঙ্গে তাপের আদান-প্রদান হয় না।"},{"s":"পদার্থবিজ্ঞান","c":"তড়িৎ","q":"ওহমের সূত্র কোনটি?","o":["V=IR","P=VI","Q=It","F=qE"],"a":0,"e":"নির্দিষ্ট ভৌত অবস্থায় V=IR।"},{"s":"পদার্থবিজ্ঞান","c":"তড়িৎ","q":"সমান্তরাল সংযোগে প্রতিটি রোধের দুই প্রান্তে কোন রাশি সমান থাকে?","o":["প্রবাহ","বিভব পার্থক্য","রোধ","ক্ষমতা"],"a":1,"e":"সমান্তরাল সংযোগে প্রতিটি শাখার বিভব পার্থক্য সমান।"},{"s":"পদার্থবিজ্ঞান","c":"চৌম্বকত্ব","q":"চৌম্বক ফ্লাক্সের SI একক কী?","o":["টেসলা","ওয়েবার","হেনরি","ফ্যারাড"],"a":1,"e":"চৌম্বক ফ্লাক্সের SI একক ওয়েবার।"},{"s":"পদার্থবিজ্ঞান","c":"আলোকবিজ্ঞান","q":"লেন্সের ক্ষমতার SI একক কী?","o":["মিটার","ডায়োপ্টার","ক্যান্ডেলা","লাক্স"],"a":1,"e":"লেন্সের ক্ষমতা মিটারের বিপরীত; একক ডায়োপ্টার।"},{"s":"পদার্থবিজ্ঞান","c":"আধুনিক পদার্থবিজ্ঞান","q":"ফোটনের শক্তির সমীকরণ কোনটি?","o":["E=mc²","E=hf","F=ma","V=IR"],"a":1,"e":"প্ল্যাঙ্কের সূত্র অনুযায়ী ফোটনের শক্তি E=hf।"},{"s":"ইংরেজি","c":"Grammar","q":"Choose the correct form: Each of the students ___ a book.","o":["have","has","are having","were"],"a":1,"e":"Each একবচন; তাই has হবে."},{"s":"ইংরেজি","c":"Grammar","q":"Choose the correct sentence.","o":["I have seen him yesterday.","I saw him yesterday.","I had see him yesterday.","I seeing him yesterday."],"a":1,"e":"নির্দিষ্ট অতীত সময় yesterday-এর সঙ্গে past simple ব্যবহৃত হয়."},{"s":"ইংরেজি","c":"Vocabulary","q":"Choose the synonym of “Abundant”.","o":["Scarce","Plentiful","Tiny","Empty"],"a":1,"e":"Abundant means plentiful or available in large quantity."},{"s":"ইংরেজি","c":"Vocabulary","q":"Choose the antonym of “Expand”.","o":["Enlarge","Extend","Contract","Increase"],"a":2,"e":"Expand-এর বিপরীত contract."},{"s":"ইংরেজি","c":"Preposition","q":"He is senior ___ me.","o":["than","to","from","with"],"a":1,"e":"Senior-এর পরে preposition হিসেবে to ব্যবহৃত হয়."},{"s":"ইংরেজি","c":"Voice","q":"Choose the passive form: “People speak English worldwide.”","o":["English spoke worldwide.","English is spoken worldwide.","English has spoke worldwide.","English was speaking worldwide."],"a":1,"e":"Present simple passive: am/is/are + past participle."},{"s":"ইংরেজি","c":"Narration","q":"Choose the correct indirect speech: He said, “I am busy.”","o":["He said that I am busy.","He said that he was busy.","He says he had busy.","He told that he is busy."],"a":1,"e":"Reported speech-এ present am সাধারণত past was হয় এবং pronoun বদলায়."},{"s":"সাধারণ জ্ঞান ও অন্যান্য","c":"বাংলাদেশ","q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?","o":["সাভার","মুজিবনগর","কুমিল্লা","চট্টগ্রাম"],"a":0,"e":"জাতীয় স্মৃতিসৌধ ঢাকার নিকট সাভারে অবস্থিত."},{"s":"সাধারণ জ্ঞান ও অন্যান্য","c":"আন্তর্জাতিক","q":"বিশ্ব স্বাস্থ্য সংস্থা (WHO) প্রতিষ্ঠিত হয় কোন সালে?","o":["১৯১৯","১৯৪৫","১৯৪৮","১৯৫০"],"a":2,"e":"WHO ৭ এপ্রিল ১৯৪৮ সালে প্রতিষ্ঠিত হয়."}];
+qs.push(...extraMockQuestions);
+
+let currentSubject=qs[0].s;
+let answered=JSON.parse(localStorage.getItem("mp_answers")||"{}");
+let wrong=JSON.parse(localStorage.getItem("mp_wrong")||"{}");
+answered=Object.fromEntries(Object.entries(answered).filter(([,v])=>v&&typeof v==="object"&&"choice" in v));
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function stats(){
+ const vals=Object.values(answered), right=vals.filter(x=>x.correct).length;
+ document.getElementById("done").textContent=bn(vals.length);
+ document.getElementById("accuracy").textContent=bn(vals.length?Math.round(right/vals.length*100):0)+"%";
+}
+function show(view){document.querySelectorAll("nav .navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));["home","bank","exercise","mock","wrong","classes","notes","progress"].forEach(v=>document.getElementById(v).classList.toggle("hidden",v!==view));if(view==="wrong")renderWrong();if(view==="exercise")renderExerciseSets();if(view==="progress")renderProgress();}
+document.querySelectorAll("nav .navbtn").forEach(b=>b.onclick=()=>show(b.dataset.view));
+let activeExerciseSet=1;
+let activeExerciseQuestions=[];
+function rotateQuestions(arr,shift){const n=arr.length;return arr.map((_,i)=>arr[(i+shift)%n]);}
+function buildMockSet(setNo){
+ const names=["জীববিজ্ঞান","রসায়ন","পদার্থবিজ্ঞান","ইংরেজি","সাধারণ জ্ঞান ও অন্যান্য"];
+ const groups=names.map((name,k)=>{const g=qs.filter(q=>q.s===name);return rotateQuestions(g,(setNo-1)*(k+2));});
+ const out=[];for(let i=0;i<Math.max(...groups.map(g=>g.length));i++)for(const g of groups)if(g[i])out.push(g[i]);return out;
+}
+function renderExerciseSets(){
+ const names=Array.from({length:20},(_,i)=>`অনুশীলনী সেট ${bn(i+1)}`);
+ document.getElementById("exerciseSets").innerHTML=names.map((n,i)=>`<button class="subject" data-set="${i+1}"><strong>📘 ${n}</strong><span class="muted">১০০টি MCQ · চালু</span></button>`).join("");
+ document.querySelectorAll("#exerciseSets [data-set]").forEach(b=>b.onclick=()=>{activeExerciseSet=+b.dataset.set;activeExerciseQuestions=rotateQuestions(qs,(activeExerciseSet-1)*7);renderExercisePractice();});
+}
+function renderExercisePractice(){
+ const root=document.getElementById("exercisePractice");
+ document.getElementById("exerciseSetInfo").textContent=`অনুশীলনী সেট ${bn(activeExerciseSet)} · ${bn(activeExerciseQuestions.length)}টি মিশ্র MCQ · নিজের গতিতে অনুশীলন করো`;
+ root.innerHTML=`<div class="toolbar"><b>অনুশীলনী সেট ${bn(activeExerciseSet)}</b><span class="small">উত্তর বাছাই করলে সঙ্গে সঙ্গে ব্যাখ্যা দেখাবে</span></div>`+activeExerciseQuestions.map((q,i)=>`<div class="question" id="exq${i}"><span class="pill">${q.s} · ${q.c}</span><p><b>${bn(i+1)}. ${q.q}</b></p>${q.o.map((o,j)=>`<button class="option" type="button" data-ex-i="${i}" data-ex-j="${j}">${"কখগঘ"[j]}. ${o}</button>`).join("")}<div class="small hidden" id="explain${i}"></div></div>`).join("");
+ root.querySelectorAll("[data-ex-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.exI,j=+b.dataset.exJ,q=activeExerciseQuestions[i],box=document.getElementById(`explain${i}`);if(box.dataset.done==="1")return;box.dataset.done="1";root.querySelectorAll(`[data-ex-i="${i}"]`).forEach(x=>{x.disabled=true;const k=+x.dataset.exJ;if(k===q.a)x.classList.add("correct");else if(k===j)x.classList.add("wrong");});box.classList.remove("hidden");box.textContent=(j===q.a?"সঠিক উত্তর! ":"সঠিক হয়নি। সঠিক উত্তর: "+"কখগঘ"[q.a]+". "+q.o[q.a]+"। ")+q.e;});
+ root.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function cards(){document.getElementById("subjectCards").innerHTML=subjects.map(x=>`<div class="subject" data-s="${x.name}"><strong>${x.icon} ${x.name}</strong><span class="muted">${x.mark} নম্বর</span></div>`).join("");document.querySelectorAll(".subject").forEach(x=>x.onclick=()=>openBank(x.dataset.s));}
+function openBank(s){currentSubject=s;show("bank");document.getElementById("bankTitle").textContent=s+" প্রশ্নব্যাংক";let cs=[...new Set(qs.filter(x=>x.s===s).map(x=>x.c))];document.getElementById("chapter").innerHTML='<option value="">সব অধ্যায়</option>'+cs.map(c=>`<option>${c}</option>`).join("");renderQuestions();}
+function renderQuestions(){let list=qs.map((q,i)=>({...q,i})).filter(q=>q.s===currentSubject&&(!document.getElementById("chapter").value||q.c===document.getElementById("chapter").value)&&q.q.toLowerCase().includes(document.getElementById("search").value.toLowerCase()));document.getElementById("questions").innerHTML=list.length?list.map(q=>questionHTML(q)).join(""):"কোনো প্রশ্ন পাওয়া যায়নি।";wire();}
+function questionHTML(q){
+ const record=answered[q.i], chosen=record?.choice;
+ return `<div class="question"><span class="pill">${q.c}</span><p><b>${bn(q.i+1)}. ${q.q}</b></p>
+ ${q.o.map((o,j)=>`<button class="option ${record&&j===q.a?'correct':record&&j===chosen&&chosen!==q.a?'wrong':''}" ${record?'disabled':''} data-i="${q.i}" data-j="${j}">${"কখগঘ"[j]}. ${o}</button>`).join("")}
+ <div id="ex${q.i}" class="${record?'':'hidden'} small">${record?(record.correct?'সঠিক উত্তর!':'তোমার উত্তর সঠিক হয়নি। সঠিক উত্তর: '+q.o[q.a]):''} — ${q.e}</div></div>`;
+}
+function wire(){document.querySelectorAll(".option:not([disabled])").forEach(b=>b.onclick=()=>answer(+b.dataset.i,+b.dataset.j));}
+function answer(i,j){
+ answered[i]={choice:j,correct:j===qs[i].a};
+ if(j!==qs[i].a) wrong[i]=true; else delete wrong[i];
+ localStorage.setItem("mp_answers",JSON.stringify(answered));
+ localStorage.setItem("mp_wrong",JSON.stringify(wrong));
+ stats();renderQuestions();
+}
+document.getElementById("search").oninput=renderQuestions;document.getElementById("chapter").onchange=renderQuestions;
+function renderWrong(){let ids=Object.keys(wrong).map(Number);document.getElementById("wrongArea").innerHTML=ids.length?ids.map(i=>questionHTML({...qs[i],i})).join(""):"এখনো কোনো ভুল প্রশ্ন নেই।";wire();}
+let mockTimerId=null,mockEndAt=0,mockDone=false,mockOrder=[],selectedMockSet=1,currentMockQuestions=[];
+function timerText(sec){let m=Math.floor(sec/60),s=sec%60;return bn(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));}
+function tickMock(){let left=Math.max(0,Math.ceil((mockEndAt-Date.now())/1000));document.getElementById("mockTimer").textContent=timerText(left);if(left===0&&!mockDone)finishMock(true);}
+function finishMock(auto=false){if(mockDone)return;mockDone=true;if(mockTimerId)clearInterval(mockTimerId);let area=document.getElementById("mockArea"),right=0,wrongCount=0,blank=0,score=0,deduction=0;let subjectStats={};let rows=mockOrder.map((i,k)=>{let q=currentMockQuestions[i],v=area.querySelector(`input[name="m${i}"]:checked`),choice=v?+v.value:null,status=choice===null?"blank":choice===q.a?"right":"wrong";let sn=q.s;subjectStats[sn]??={right:0,wrong:0,blank:0,score:0};if(status==="right"){right++;score++;subjectStats[sn].right++;subjectStats[sn].score++;}else if(status==="wrong"){wrongCount++;deduction+=.25;score-=.25;subjectStats[sn].wrong++;subjectStats[sn].score-=.25;}else {blank++;subjectStats[sn].blank++;}return {q,k,choice,status};});let review=rows.map(x=>{let chosen=x.choice===null?"উত্তর দেওয়া হয়নি":`${"কখগঘ"[x.choice]}. ${x.q.o[x.choice]}`;let state=x.status==="right"?"সঠিক":x.status==="wrong"?"ভুল":"উত্তরহীন";let cls=x.status==="right"?"review-good":"review-bad";return `<div class="question ${cls}"><span class="pill">${state}</span><p><b>${bn(x.k+1)}. ${x.q.q}</b></p><p>তোমার উত্তর: <b>${chosen}</b></p><p>সঠিক উত্তর: <b>${"কখগঘ"[x.q.a]}. ${x.q.o[x.q.a]}</b></p><p class="small">ব্যাখ্যা: ${x.q.e}</p></div>`;}).join("");area.querySelectorAll("input").forEach(x=>x.disabled=true);let btn=document.getElementById("submitMock");if(btn)btn.disabled=true;document.getElementById("timerNote").textContent=auto?"সময় শেষ—পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।":"পরীক্ষা জমা হয়েছে।";let subjectRows=Object.entries(subjectStats).map(([name,v])=>`<tr><td>${name}</td><td>${bn(v.right)}</td><td>${bn(v.wrong)}</td><td>${bn(v.blank)}</td><td>${bn(v.score.toFixed(2))}</td></tr>`).join("");document.getElementById("mockResult").innerHTML=`<div class="panel"><h3>ফলাফল ও উত্তর পর্যালোচনা</h3><h2>প্রাপ্ত নম্বর: ${bn(score.toFixed(2))} / ${bn(mockOrder.length)}</h2><p>সঠিক: ${bn(right)} · ভুল: ${bn(wrongCount)} · উত্তরহীন: ${bn(blank)}</p><p>নেগেটিভ মার্কিং: −${bn(deduction.toFixed(2))} (প্রতি ভুলে ০.২৫)</p><h3>বিষয়ভিত্তিক ফলাফল</h3><div style="overflow:auto"><table><thead><tr><th>বিষয়</th><th>সঠিক</th><th>ভুল</th><th>উত্তরহীন</th><th>নম্বর</th></tr></thead><tbody>${subjectRows}</tbody></table></div><h3>প্রতিটি প্রশ্নের সঠিক উত্তর</h3>${review}</div>`;}
+function launchMock(){
+ currentMockQuestions=buildMockSet(selectedMockSet);
+ if(mockTimerId) clearInterval(mockTimerId);
+ const counts={"জীববিজ্ঞান":30,"রসায়ন":25,"পদার্থবিজ্ঞান":20,"ইংরেজি":15,"সাধারণ জ্ঞান ও অন্যান্য":10};
+ const actual={}; currentMockQuestions.forEach(q=>actual[q.s]=(actual[q.s]||0)+1);
+ const valid=currentMockQuestions.length===100 && Object.entries(counts).every(([k,v])=>actual[k]===v) && currentMockQuestions.every(q=>Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4);
+ if(!valid){alert("মডেল টেস্টের প্রশ্নসংখ্যা বা বিষয়ভিত্তিক বিন্যাসে সমস্যা আছে।");return;}
+ mockDone=false;
+ const area=document.getElementById("mockArea");
+ mockOrder=Array.from({length:currentMockQuestions.length},(_,i)=>i);
+ for(let i=mockOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mockOrder[i],mockOrder[j]]=[mockOrder[j],mockOrder[i]];}
+ area.innerHTML=mockOrder.map((i,k)=>`<div class="question"><b>${bn(k+1)}. ${currentMockQuestions[i].q}</b>${currentMockQuestions[i].o.map((o,j)=>`<label class="option"><input type="radio" name="m${i}" value="${j}"> ${"কখগঘ"[j]}. ${o}</label>`).join("")}</div>`).join("")+'<button class="primary" id="submitMock" type="button">পরীক্ষা জমা দাও</button><div id="mockResult"></div>';
+ mockEndAt=Date.now()+50*60*1000;
+ document.getElementById("timerNote").textContent="সময় চলছে—৫০ মিনিটের মধ্যে পরীক্ষা জমা দাও।";
+ tickMock(); mockTimerId=setInterval(tickMock,1000);
+ document.getElementById("submitMock").onclick=()=>finishMock(false);
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("startMock").onclick=()=>{selectedMockSet=selectedMockSet||1;launchMock();};
+function renderProgress(){let vals=Object.values(answered),r=vals.filter(x=>x.correct).length,w=vals.length-r;document.getElementById("progressDetails").innerHTML=`<div class="feature-grid"><div class="feature"><b>${bn(vals.length)}</b><span class="small">উত্তর দেওয়া</span></div><div class="feature"><b>${bn(r)}</b><span class="small">সঠিক</span></div><div class="feature"><b>${bn(w)}</b><span class="small">ভুল</span></div><div class="feature"><b>${bn(vals.length?Math.round(r/vals.length*100):0)}%</b><span class="small">সঠিকতার হার</span></div></div>`;}
+
+// Local demo profile: নামটি শুধু এই ব্রাউজারেই সংরক্ষিত থাকবে।
+const savedStudent=localStorage.getItem("mp_student_name")||"";
+function refreshStudent(){const n=localStorage.getItem("mp_student_name")||"";document.getElementById("welcomeName").textContent=n||"শিক্ষার্থী";document.getElementById("studentName").value=n;}
+document.getElementById("saveName").onclick=()=>{const n=document.getElementById("studentName").value.trim();if(!n){alert("তোমার নাম লিখো।");return;}localStorage.setItem("mp_student_name",n);refreshStudent();};
+function renderTestCatalogue(){
+ const root=document.getElementById("testCatalogue");
+ root.innerHTML=Array.from({length:20},(_,i)=>`<div class="test-tile"><b>মডেল টেস্ট ${bn(i+1)}</b><span class="small">১০০ প্রশ্ন · ১০০ নম্বর · ৫০ মিনিট</span><span class="small status-ready">চালু — মূল প্রশ্নব্যাংক থেকে সাজানো</span><button class="primary" type="button" data-mock-set="${i+1}">টেস্ট শুরু</button></div>`).join("");
+ root.querySelectorAll("[data-mock-set]").forEach(btn=>btn.onclick=()=>{selectedMockSet=+btn.dataset.mockSet;document.getElementById("startMock").textContent=`মডেল টেস্ট ${bn(selectedMockSet)} শুরু`;launchMock();});
+}
+
+refreshStudent();renderTestCatalogue();stats();cards();
+</script></body></html>
